@@ -1,25 +1,21 @@
 package ads.bcd.ProjetoBCDPokemon;
 
-import jakarta.persistence.Entity;
-import jakarta.persistence.GeneratedValue;
-import jakarta.persistence.GenerationType;
-import jakarta.persistence.Id;
-import lombok.AllArgsConstructor;
-import lombok.Data;
-import lombok.NoArgsConstructor;
-import org.springframework.lang.NonNull;
+import jakarta.persistence.*;
+import lombok.Getter;
+import lombok.Setter;
 
-@Entity // Diz ao JPA que esta classe é uma tabela
-@Data // Gera Getters, Setters, ToString, etc.
-@NoArgsConstructor // Construtor padrão (OBRIGATÓRIO para o JPA)
-@AllArgsConstructor
-
+@Getter
+@Setter
+@Entity
+@Table(name = "Grupo", schema = "pokemon_bcd")
 public class Grupo {
-
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
-    private Long idGrupo;
+    @Column(name = "idGrupo", nullable = false)
+    private Integer id;
 
-    private String Nome;
+    @Column(name = "Nome", length = 45)
+    private String nome;
+
 
 }
