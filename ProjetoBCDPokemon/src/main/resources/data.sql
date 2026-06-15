@@ -244,3 +244,196 @@ INSERT INTO EvolucaoEspecie(idEspecieAtual, idEspecieProxima) VALUES (
        (SELECT idEspecie FROM Especie WHERE nome = 'Lairon'),
        (SELECT idEspecie FROM Especie WHERE nome = 'Aggron')
     );
+
+-- Tabela Carta.
+-- Jogador 1 - Ana
+INSERT INTO Carta(nivel, vitoriasAtuais, idEspecie, idJogador)
+VALUES (2, 1, (SELECT idEspecie FROM Especie WHERE nome='Charmander'), 1);
+
+INSERT INTO Carta(nivel, vitoriasAtuais, idEspecie, idJogador)
+VALUES (3, 0, (SELECT idEspecie FROM Especie WHERE nome='Squirtle'), 1);
+
+INSERT INTO Carta(nivel, vitoriasAtuais, idEspecie, idJogador)
+VALUES (1, 0, (SELECT idEspecie FROM Especie WHERE nome='Machop'), 1);
+
+INSERT INTO Carta(nivel, vitoriasAtuais, idEspecie, idJogador)
+VALUES (4, 2, (SELECT idEspecie FROM Especie WHERE nome='Trapinch'), 1);
+
+INSERT INTO Carta(nivel, vitoriasAtuais, idEspecie, idJogador)
+VALUES (2, 0, (SELECT idEspecie FROM Especie WHERE nome='Magnemite'), 1);
+
+-- Jogador 2 - Bruno
+INSERT INTO Carta(nivel, vitoriasAtuais, idEspecie, idJogador)
+VALUES (3, 1, (SELECT idEspecie FROM Especie WHERE nome='Growlithe'), 2);
+
+INSERT INTO Carta(nivel, vitoriasAtuais, idEspecie, idJogador)
+VALUES (2, 0, (SELECT idEspecie FROM Especie WHERE nome='Totodile'), 2);
+
+INSERT INTO Carta(nivel, vitoriasAtuais, idEspecie, idJogador)
+VALUES (4, 1, (SELECT idEspecie FROM Especie WHERE nome='Larvitar'), 2);
+
+INSERT INTO Carta(nivel, vitoriasAtuais, idEspecie, idJogador)
+VALUES (2, 0, (SELECT idEspecie FROM Especie WHERE nome='Meditite'), 2);
+
+INSERT INTO Carta(nivel, vitoriasAtuais, idEspecie, idJogador)
+VALUES (1, 0, (SELECT idEspecie FROM Especie WHERE nome='Aron'), 2);
+
+-- Jogador 3 - Carolina
+INSERT INTO Carta(nivel, vitoriasAtuais, idEspecie, idJogador)
+VALUES (5, 2, (SELECT idEspecie FROM Especie WHERE nome='Cyndaquil'), 3);
+
+INSERT INTO Carta(nivel, vitoriasAtuais, idEspecie, idJogador)
+VALUES (2, 0, (SELECT idEspecie FROM Especie WHERE nome='Mudkip'), 3);
+
+INSERT INTO Carta(nivel, vitoriasAtuais, idEspecie, idJogador)
+VALUES (3, 1, (SELECT idEspecie FROM Especie WHERE nome='Machoke'), 3);
+
+INSERT INTO Carta(nivel, vitoriasAtuais, idEspecie, idJogador)
+VALUES (2, 0, (SELECT idEspecie FROM Especie WHERE nome='Wooper'), 3);
+
+INSERT INTO Carta(nivel, vitoriasAtuais, idEspecie, idJogador)
+VALUES (1, 0, (SELECT idEspecie FROM Especie WHERE nome='Bronzor'), 3);
+
+-- Jogador 4 - Daniel
+INSERT INTO Carta(nivel, vitoriasAtuais, idEspecie, idJogador)
+VALUES (3, 0, (SELECT idEspecie FROM Especie WHERE nome='Vulpix'), 4);
+
+INSERT INTO Carta(nivel, vitoriasAtuais, idEspecie, idJogador)
+VALUES (4, 2, (SELECT idEspecie FROM Especie WHERE nome='Horsea'), 4);
+
+INSERT INTO Carta(nivel, vitoriasAtuais, idEspecie, idJogador)
+VALUES (2, 0, (SELECT idEspecie FROM Especie WHERE nome='Machop'), 4);
+
+INSERT INTO Carta(nivel, vitoriasAtuais, idEspecie, idJogador)
+VALUES (3, 1, (SELECT idEspecie FROM Especie WHERE nome='Geodude'), 4);
+
+INSERT INTO Carta(nivel, vitoriasAtuais, idEspecie, idJogador)
+VALUES (5, 3, (SELECT idEspecie FROM Especie WHERE nome='Pawniard'), 4);
+
+-- Jogador 5 - Eduardo
+INSERT INTO Carta(nivel, vitoriasAtuais, idEspecie, idJogador)
+VALUES (2, 0, (SELECT idEspecie FROM Especie WHERE nome='Ponyta'), 5);
+
+INSERT INTO Carta(nivel, vitoriasAtuais, idEspecie, idJogador)
+VALUES (4, 1, (SELECT idEspecie FROM Especie WHERE nome='Poliwag'), 5);
+
+INSERT INTO Carta(nivel, vitoriasAtuais, idEspecie, idJogador)
+VALUES (2, 0, (SELECT idEspecie FROM Especie WHERE nome='Cubone'), 5);
+
+INSERT INTO Carta(nivel, vitoriasAtuais, idEspecie, idJogador)
+VALUES (1, 0, (SELECT idEspecie FROM Especie WHERE nome='Tyrogue'), 5);
+
+INSERT INTO Carta(nivel, vitoriasAtuais, idEspecie, idJogador)
+VALUES (3, 1, (SELECT idEspecie FROM Especie WHERE nome='Beldum'), 5);
+
+-- Jogador 6 - Fernanda
+INSERT INTO Carta(nivel, vitoriasAtuais, idEspecie, idJogador)
+VALUES (3, 2, (SELECT idEspecie FROM Especie WHERE nome='Houndour'), 6);
+
+INSERT INTO Carta(nivel, vitoriasAtuais, idEspecie, idJogador)
+VALUES (2, 0, (SELECT idEspecie FROM Especie WHERE nome='Psyduck'), 6);
+
+INSERT INTO Carta(nivel, vitoriasAtuais, idEspecie, idJogador)
+VALUES (4, 1, (SELECT idEspecie FROM Especie WHERE nome='Sandshrew'), 6);
+
+INSERT INTO Carta(nivel, vitoriasAtuais, idEspecie, idJogador)
+VALUES (2, 0, (SELECT idEspecie FROM Especie WHERE nome='Makuhita'), 6);
+
+INSERT INTO Carta(nivel, vitoriasAtuais, idEspecie, idJogador)
+VALUES (3, 0, (SELECT idEspecie FROM Especie WHERE nome='Meltan'), 6);
+
+-- Jogador 7 - Gabriel
+INSERT INTO Carta(nivel, vitoriasAtuais, idEspecie, idJogador)
+VALUES (5, 1, (SELECT idEspecie FROM Especie WHERE nome='Charmeleon'), 7);
+
+INSERT INTO Carta(nivel, vitoriasAtuais, idEspecie, idJogador)
+VALUES (2, 0, (SELECT idEspecie FROM Especie WHERE nome='Wartortle'), 7);
+
+INSERT INTO Carta(nivel, vitoriasAtuais, idEspecie, idJogador)
+VALUES (4, 1, (SELECT idEspecie FROM Especie WHERE nome='Trapinch'), 7);
+
+INSERT INTO Carta(nivel, vitoriasAtuais, idEspecie, idJogador)
+VALUES (2, 0, (SELECT idEspecie FROM Especie WHERE nome='Riolu'), 7);
+
+INSERT INTO Carta(nivel, vitoriasAtuais, idEspecie, idJogador)
+VALUES (3, 1, (SELECT idEspecie FROM Especie WHERE nome='Aron'), 7);
+
+-- Jogador 8 - Helena
+INSERT INTO Carta(nivel, vitoriasAtuais, idEspecie, idJogador)
+VALUES (3, 0, (SELECT idEspecie FROM Especie WHERE nome='Growlithe'), 8);
+
+INSERT INTO Carta(nivel, vitoriasAtuais, idEspecie, idJogador)
+VALUES (4, 2, (SELECT idEspecie FROM Especie WHERE nome='Totodile'), 8);
+
+INSERT INTO Carta(nivel, vitoriasAtuais, idEspecie, idJogador)
+VALUES (2, 0, (SELECT idEspecie FROM Especie WHERE nome='Larvitar'), 8);
+
+INSERT INTO Carta(nivel, vitoriasAtuais, idEspecie, idJogador)
+VALUES (3, 1, (SELECT idEspecie FROM Especie WHERE nome='Machamp'), 8);
+
+INSERT INTO Carta(nivel, vitoriasAtuais, idEspecie, idJogador)
+VALUES (2, 0, (SELECT idEspecie FROM Especie WHERE nome='Lairon'), 8);
+
+-- Jogador 9 - Ítalo
+INSERT INTO Carta(nivel, vitoriasAtuais, idEspecie, idJogador)
+VALUES (2, 0, (SELECT idEspecie FROM Especie WHERE nome='Charmander'), 9);
+
+INSERT INTO Carta(nivel, vitoriasAtuais, idEspecie, idJogador)
+VALUES (3, 2, (SELECT idEspecie FROM Especie WHERE nome='Mudkip'), 9);
+
+INSERT INTO Carta(nivel, vitoriasAtuais, idEspecie, idJogador)
+VALUES (4, 1, (SELECT idEspecie FROM Especie WHERE nome='Flygon'), 9);
+
+INSERT INTO Carta(nivel, vitoriasAtuais, idEspecie, idJogador)
+VALUES (2, 0, (SELECT idEspecie FROM Especie WHERE nome='Meditite'), 9);
+
+INSERT INTO Carta(nivel, vitoriasAtuais, idEspecie, idJogador)
+VALUES (3, 0, (SELECT idEspecie FROM Especie WHERE nome='Aggron'), 9);
+
+-- Jogador 10 - Juliana
+INSERT INTO Carta(nivel, vitoriasAtuais, idEspecie, idJogador)
+VALUES (4, 1, (SELECT idEspecie FROM Especie WHERE nome='Cyndaquil'), 10);
+
+INSERT INTO Carta(nivel, vitoriasAtuais, idEspecie, idJogador)
+VALUES (2, 0, (SELECT idEspecie FROM Especie WHERE nome='Blastoise'), 10);
+
+INSERT INTO Carta(nivel, vitoriasAtuais, idEspecie, idJogador)
+VALUES (3, 1, (SELECT idEspecie FROM Especie WHERE nome='Pupitar'), 10);
+
+INSERT INTO Carta(nivel, vitoriasAtuais, idEspecie, idJogador)
+VALUES (2, 0, (SELECT idEspecie FROM Especie WHERE nome='Machoke'), 10);
+
+INSERT INTO Carta(nivel, vitoriasAtuais, idEspecie, idJogador)
+VALUES (5, 2, (SELECT idEspecie FROM Especie WHERE nome='Magnemite'), 10);
+
+-- Jogador 11 - Lucas
+INSERT INTO Carta(nivel, vitoriasAtuais, idEspecie, idJogador)
+VALUES (5, 2, (SELECT idEspecie FROM Especie WHERE nome='Houndour'), 11);
+
+INSERT INTO Carta(nivel, vitoriasAtuais, idEspecie, idJogador)
+VALUES (4, 1, (SELECT idEspecie FROM Especie WHERE nome='Totodile'), 11);
+
+INSERT INTO Carta(nivel, vitoriasAtuais, idEspecie, idJogador)
+VALUES (2, 0, (SELECT idEspecie FROM Especie WHERE nome='Wooper'), 11);
+
+INSERT INTO Carta(nivel, vitoriasAtuais, idEspecie, idJogador)
+VALUES (3, 1, (SELECT idEspecie FROM Especie WHERE nome='Riolu'), 11);
+
+INSERT INTO Carta(nivel, vitoriasAtuais, idEspecie, idJogador)
+VALUES (4, 2, (SELECT idEspecie FROM Especie WHERE nome='Bronzor'), 11);
+
+-- Jogador 12 - Marcela
+INSERT INTO Carta(nivel, vitoriasAtuais, idEspecie, idJogador)
+VALUES (3, 1, (SELECT idEspecie FROM Especie WHERE nome='Ponyta'), 12);
+
+INSERT INTO Carta(nivel, vitoriasAtuais, idEspecie, idJogador)
+VALUES (2, 0, (SELECT idEspecie FROM Especie WHERE nome='Horsea'), 12);
+
+INSERT INTO Carta(nivel, vitoriasAtuais, idEspecie, idJogador)
+VALUES (4, 2, (SELECT idEspecie FROM Especie WHERE nome='Cubone'), 12);
+
+INSERT INTO Carta(nivel, vitoriasAtuais, idEspecie, idJogador)
+VALUES (5, 1, (SELECT idEspecie FROM Especie WHERE nome='Machamp'), 12);
+
+INSERT INTO Carta(nivel, vitoriasAtuais, idEspecie, idJogador)
+VALUES (3, 0, (SELECT idEspecie FROM Especie WHERE nome='Beldum'), 12);

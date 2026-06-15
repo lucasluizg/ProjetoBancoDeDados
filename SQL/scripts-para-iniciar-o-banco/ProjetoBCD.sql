@@ -86,8 +86,8 @@ ENGINE = InnoDB;
 -- Tabela representando a evolução da carta de Pokémon.
 CREATE TABLE IF NOT EXISTS `pokemon_bcd`.`EvolucaoCarta` (
   `idEvolucaoCarta` INT NOT NULL AUTO_INCREMENT,
-  `EspecieAtual` VARCHAR(45) NULL,
-  `EspecieProxima` VARCHAR(45) NULL,
+  `idEspecieAtual` INT NULL,
+  `idEspecieProxima` INT NULL,
   `idCarta` INT NOT NULL,
   PRIMARY KEY (`idEvolucaoCarta`),
   INDEX `fk_EvolucaoCarta_Carta1_idx` (`idCarta` ASC, `idEspecieAtual` ASC, `idEspecieProxima` ASC) VISIBLE,
