@@ -35,5 +35,4 @@ public class Jogador {
     @Column(name = "derrotas", nullable = false)
     private Integer derrotas;
 
-
 }
