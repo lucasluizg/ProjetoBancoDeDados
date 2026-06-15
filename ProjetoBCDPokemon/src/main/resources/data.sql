@@ -121,6 +121,49 @@ VALUES('Pawniard', 85, 70, 45, 'média', 5, 6);
 INSERT INTO Especie(nome, ataqueBase, defesaBase, hpBase, raridade, vitoriaEvolucao, idGrupo)
 VALUES('Bronzor', 24, 86, 57, 'baixa', 3, 6);
 
+-- Espécies evoluídas
+-- FOGO (Charmander)
+INSERT INTO Especie(nome, ataqueBase, defesaBase, hpBase, raridade, vitoriaEvolucao, idGrupo)
+VALUES('Charmeleon', 64, 58, 58, 'média', 3, 1);
+
+INSERT INTO Especie(nome, ataqueBase, defesaBase, hpBase, raridade, vitoriaEvolucao, idGrupo)
+VALUES('Charizard', 84, 78, 78, 'alta', NULL, 1);
+
+-- ÁGUA (Squirtle)
+INSERT INTO Especie(nome, ataqueBase, defesaBase, hpBase, raridade, vitoriaEvolucao, idGrupo)
+VALUES('Wartortle', 63, 80, 59, 'média', 3, 2);
+
+INSERT INTO Especie(nome, ataqueBase, defesaBase, hpBase, raridade, vitoriaEvolucao, idGrupo)
+VALUES('Blastoise', 83, 100, 79, 'alta', NULL, 2);
+
+-- TERRA (Trapinch)
+INSERT INTO Especie(nome, ataqueBase, defesaBase, hpBase, raridade, vitoriaEvolucao, idGrupo)
+VALUES('Vibrava', 70, 50, 50, 'média', 4, 3);
+
+INSERT INTO Especie(nome, ataqueBase, defesaBase, hpBase, raridade, vitoriaEvolucao, idGrupo)
+VALUES('Flygon', 100, 80, 80, 'alta', NULL, 3);
+
+-- PEDRA (Larvitar)
+INSERT INTO Especie(nome, ataqueBase, defesaBase, hpBase, raridade, vitoriaEvolucao, idGrupo)
+VALUES('Pupitar', 84, 70, 70, 'média', 5, 4);
+
+INSERT INTO Especie(nome, ataqueBase, defesaBase, hpBase, raridade, vitoriaEvolucao, idGrupo)
+VALUES('Tyranitar', 134, 110, 100, 'alta', NULL, 4);
+
+-- LUTADOR (Machop)
+INSERT INTO Especie(nome, ataqueBase, defesaBase, hpBase, raridade, vitoriaEvolucao, idGrupo)
+VALUES('Machoke', 100, 70, 80, 'média', 3, 5);
+
+INSERT INTO Especie(nome, ataqueBase, defesaBase, hpBase, raridade, vitoriaEvolucao, idGrupo)
+VALUES('Machamp', 130, 80, 90, 'alta', NULL, 5);
+
+-- METAL (Aron)
+INSERT INTO Especie(nome, ataqueBase, defesaBase, hpBase, raridade, vitoriaEvolucao, idGrupo)
+VALUES('Lairon', 90, 140, 60, 'média', 4, 6);
+
+INSERT INTO Especie(nome, ataqueBase, defesaBase, hpBase, raridade, vitoriaEvolucao, idGrupo)
+VALUES('Aggron', 110, 180, 70, 'alta', NULL, 6);
+
 -- Tabela de jogadores.
 INSERT INTO Jogador(nickname, dataCadastro) VALUES ('Ana', '2025-01-05');
 INSERT INTO Jogador(nickname, dataCadastro) VALUES ('Bruno', '2025-02-12');
@@ -134,3 +177,70 @@ INSERT INTO Jogador(nickname, dataCadastro) VALUES ('Ítalo', '2025-09-13');
 INSERT INTO Jogador(nickname, dataCadastro) VALUES ('Juliana', '2025-10-26');
 INSERT INTO Jogador(nickname, dataCadastro) VALUES ('Lucas', '2025-11-03');
 INSERT INTO Jogador(nickname, dataCadastro) VALUES ('Marcela', '2025-12-21');
+
+-- Implementação do EvolucaoEspecie.
+-- Fogo
+INSERT INTO EvolucaoEspecie(idEspecieAtual, idEspecieProxima) VALUES (
+        (SELECT idEspecie FROM Especie WHERE nome = 'Charmander'),
+        (SELECT idEspecie FROM Especie WHERE nome = 'Charmeleon')
+      );
+
+INSERT INTO EvolucaoEspecie(idEspecieAtual, idEspecieProxima) VALUES(
+        (SELECT idEspecie FROM Especie WHERE nome = 'Charmeleon'),
+        (SELECT idEspecie FROM Especie WHERE nome = 'Charizard')
+      );
+
+-- Água
+INSERT INTO EvolucaoEspecie(idEspecieAtual, idEspecieProxima) VALUES (
+        (SELECT idEspecie FROM Especie WHERE nome = 'Squirtle'),
+        (SELECT idEspecie FROM Especie WHERE nome = 'Wartortle')
+      );
+
+INSERT INTO EvolucaoEspecie(idEspecieAtual, idEspecieProxima) VALUES (
+        (SELECT idEspecie FROM Especie WHERE nome = 'Wartortle'),
+        (SELECT idEspecie FROM Especie WHERE nome = 'Blastoise')
+      );
+
+-- Terra
+INSERT INTO EvolucaoEspecie(idEspecieAtual, idEspecieProxima) VALUES (
+        (SELECT idEspecie FROM Especie WHERE nome = 'Trapinch'),
+        (SELECT idEspecie FROM Especie WHERE nome = 'Vibrava')
+      );
+
+INSERT INTO EvolucaoEspecie(idEspecieAtual, idEspecieProxima) VALUES (
+        (SELECT idEspecie FROM Especie WHERE nome = 'Vibrava'),
+        (SELECT idEspecie FROM Especie WHERE nome = 'Flygon')
+      );
+
+-- Pedra
+INSERT INTO EvolucaoEspecie(idEspecieAtual, idEspecieProxima) VALUES (
+        (SELECT idEspecie FROM Especie WHERE nome = 'Larvitar'),
+        (SELECT idEspecie FROM Especie WHERE nome = 'Pupitar')
+      );
+
+INSERT INTO EvolucaoEspecie(idEspecieAtual, idEspecieProxima) VALUES (
+        (SELECT idEspecie FROM Especie WHERE nome = 'Pupitar'),
+        (SELECT idEspecie FROM Especie WHERE nome = 'Tyranitar')
+      );
+
+-- Lutador
+INSERT INTO EvolucaoEspecie(idEspecieAtual, idEspecieProxima) VALUES (
+        (SELECT idEspecie FROM Especie WHERE nome = 'Machop'),
+        (SELECT idEspecie FROM Especie WHERE nome = 'Machoke')
+      );
+
+INSERT INTO EvolucaoEspecie(idEspecieAtual, idEspecieProxima) VALUES (
+        (SELECT idEspecie FROM Especie WHERE nome = 'Machoke'),
+        (SELECT idEspecie FROM Especie WHERE nome = 'Machamp')
+      );
+
+-- Metal
+INSERT INTO EvolucaoEspecie(idEspecieAtual, idEspecieProxima) VALUES (
+       (SELECT idEspecie FROM Especie WHERE nome = 'Aron'),
+       (SELECT idEspecie FROM Especie WHERE nome = 'Lairon')
+      );
+
+INSERT INTO EvolucaoEspecie(idEspecieAtual, idEspecieProxima) VALUES (
+       (SELECT idEspecie FROM Especie WHERE nome = 'Lairon'),
+       (SELECT idEspecie FROM Especie WHERE nome = 'Aggron')
+    );
