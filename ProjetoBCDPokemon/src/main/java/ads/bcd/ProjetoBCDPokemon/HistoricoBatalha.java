@@ -9,7 +9,6 @@ import java.time.LocalDate;
 @Getter
 @Setter
 @Entity
-@Table(name = "HistoricoBatalha", schema = "pokemon_bcd")
 public class HistoricoBatalha {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)

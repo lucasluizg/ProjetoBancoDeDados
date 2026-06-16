@@ -49,6 +49,23 @@ CREATE TABLE IF NOT EXISTS Carta (
             ON DELETE NO ACTION
             ON UPDATE NO ACTION);
 
+CREATE TABLE IF NOT EXISTS EvolucaoEspecie (
+           idEvolucaoEspecie INT NOT NULL AUTO_INCREMENT,
+           idEspecieAtual INT NULL,
+           idEspecieProxima INT NULL,
+           PRIMARY KEY (idEvolucaoEspecie),
+           INDEX fk_EvolucaoEspecie_Especie1_idx (idEspecieProxima ASC, idEspecieAtual ASC) VISIBLE,
+           CONSTRAINT fk_EvolucaoEspecie_idEspecieAtual1
+           FOREIGN KEY (idEspecieAtual)
+           REFERENCES pokemon_bcd.Especie(idEspecie)
+           ON DELETE NO ACTION
+           ON UPDATE NO ACTION,
+           CONSTRAINT fk_EvolucaoEspecie_idEspecieProxima1
+           FOREIGN KEY (idEspecieProxima)
+           REFERENCES pokemon_bcd.Especie(idEspecie)
+           ON DELETE NO ACTION
+           ON UPDATE NO ACTION);
+
 CREATE TABLE IF NOT EXISTS EvolucaoCarta (
            idEvolucaoCarta INT NOT NULL AUTO_INCREMENT,
            idEspecieAtual INT NULL,

@@ -14,5 +14,13 @@ public class EvolucaoEspecie {
     @Column(name = "idEvolucaoEspecie", nullable = false)
     private Integer id;
 
-    //TODO [Reverse Engineering] generate columns from DB
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "idEspecieAtual")
+    private Especie idEspecieAtual;
+
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "idEspecieProxima")
+    private Especie idEspecieProxima;
+
+
 }

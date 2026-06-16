@@ -14,5 +14,17 @@ public class EvolucaoCarta {
     @Column(name = "idEvolucaoCarta", nullable = false)
     private Integer id;
 
-    //TODO [Reverse Engineering] generate columns from DB
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "idEspecieAtual")
+    private Especie idEspecieAtual;
+
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "idEspecieProxima")
+    private Especie idEspecieProxima;
+
+    @ManyToOne(fetch = FetchType.LAZY, optional = false)
+    @JoinColumn(name = "idCarta", nullable = false)
+    private Carta idCarta;
+
+
 }
