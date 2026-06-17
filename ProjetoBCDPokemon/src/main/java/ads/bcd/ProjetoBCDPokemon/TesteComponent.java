@@ -10,18 +10,48 @@ public class TesteComponent implements CommandLineRunner {
     private final JogadorRepository jogadorRepository;
     private final GrupoRepository grupoRepository;
     private final TransferenciaRepository transferenciaRepository;
+    private final BatalhaService batalhaService; // Injetando o serviço de batalha
 
-    public TesteComponent(JogadorRepository jogadorRepository, 
-                          GrupoRepository grupoRepository, 
-                          TransferenciaRepository transferenciaRepository) {
+    public TesteComponent(JogadorRepository jogadorRepository,
+                          GrupoRepository grupoRepository,
+                          TransferenciaRepository transferenciaRepository,
+                          BatalhaService batalhaService) {
         this.jogadorRepository = jogadorRepository;
         this.grupoRepository = grupoRepository;
         this.transferenciaRepository = transferenciaRepository;
+        this.batalhaService = batalhaService;
     }
 
     @Override
     public void run(String... args) throws Exception {
-        System.out.println("\n========= INICIANDO TESTES DO SISTEMA POKÉMON TCG =========");
+        System.out.println("\n========= INICIANDO SIMULAÇÃO DE EVENTOS =========");
+
+        // Buscando os dois primeiros jogadores do banco para batalharem entre si
+        List<Jogador> jogadores = (List<Jogador>) jogadorRepository.findAll();
+
+        if (jogadores.size() < 2) {
+            System.out.println("❌ Erro: É necessário ter pelo menos 2 jogadores cadastrados no banco para rodar a simulação.");
+        } else {
+            Integer idJ1 = jogadores.get(0).getId();
+            Integer idJ2 = jogadores.get(1).getId();
+
+            System.out.println("Executando 24 batalhas automáticas entre " + jogadores.get(0).getNickname() + " e " + jogadores.get(1).getNickname() + "...");
+
+            int batalhasExecutadas = 0;
+            for (int i = 1; i <= 24; i++) {
+                try {
+                    String resultado = batalhaService.realizarBatalhaAutomatica(idJ1, idJ2);
+                    batalhasExecutadas++;
+                } catch (Exception e) {
+                    System.out.println("Aviso na batalha " + i + ": " + e.getMessage());
+                }
+            }
+
+            System.out.println("✔ Simulação concluída! " + batalhasExecutadas + " batalhas processadas.");
+            System.out.println("ℹ Nota: Cada batalha com vencedor gera 1 transferência automática. Se as cartas atingirem o limite da espécie, elas evoluem.");
+        }
+
+        System.out.println("\n========= INICIANDO EXIBIÇÃO DOS RELATÓRIOS =========");
 
         try {
             System.out.println("\n [7.1] RANKING DE JOGADORES (ORDENADO POR VITÓRIAS):");
@@ -29,7 +59,7 @@ public class TesteComponent implements CommandLineRunner {
             if (ranking.isEmpty()) {
                 System.out.println("Nenhum jogador encontrado. O banco pode estar vazio.");
             } else {
-                ranking.forEach(j -> System.out.println(" - Nickname: " + j.getNickname() + " | Vitórias: " + j.getVitorias()));
+                ranking.forEach(j -> System.out.println(" - Nickname: " + j.getNickname() + " | Vitórias: " + j.getVitorias() + " | Derrotas: " + j.getDerrotas()));
             }
 
             System.out.println("\n[7.7 / 8] JOGADOR COM MAIOR PODER TOTAL ACUMULADO:");
@@ -43,7 +73,7 @@ public class TesteComponent implements CommandLineRunner {
             System.out.println("\n[7.7] CARTAS DE RARIDADE ALTA MAIS TRANSFERIDAS:");
             List<Object[]> maisTransferidas = transferenciaRepository.findCartasLendariasMaisTransferidas();
             if (maisTransferidas.isEmpty()) {
-                System.out.println(" ℹNenhuma transferência registrada para cartas de raridade 'alta'.");
+                System.out.println(" ℹ Nenhuma transferência registrada para cartas de raridade 'alta'.");
             } else {
                 for (Object[] linha : maisTransferidas) {
                     System.out.println(" - Pokémon: " + linha[0] + " | Total Transferências: " + linha[1]);
