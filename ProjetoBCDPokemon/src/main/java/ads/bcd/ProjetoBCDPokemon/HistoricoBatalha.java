@@ -7,7 +7,7 @@ import lombok.Setter;
 import java.time.LocalDate;
 
 @Entity
-@Table(name = "HistoricoBatalha", schema = "pokemon_bcd")
+@Table(name = "HistoricoBatalha")
 @Getter
 @Setter
 public class HistoricoBatalha {

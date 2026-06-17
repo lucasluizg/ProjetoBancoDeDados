@@ -5,14 +5,12 @@ SET @OLD_SQL_MODE=@@SQL_MODE, SQL_MODE='ONLY_FULL_GROUP_BY,STRICT_TRANS_TABLES,N
 CREATE SCHEMA IF NOT EXISTS `pokemon_bcd` DEFAULT CHARACTER SET utf8;
 USE `pokemon_bcd`;
 
--- Tabela Grupo, representando o Grupo de uma Espécie.
 CREATE TABLE IF NOT EXISTS `pokemon_bcd`.`Grupo` (
   `idGrupo` INT NOT NULL AUTO_INCREMENT,
   `Nome` VARCHAR(45) NULL,
   PRIMARY KEY (`idGrupo`))
 ENGINE = InnoDB;
 
--- Tabela Espécie representando a Espécie de Pokémon.
 CREATE TABLE IF NOT EXISTS `pokemon_bcd`.`Especie` (
   `idEspecie` INT NOT NULL AUTO_INCREMENT,
   `Nome` VARCHAR(45) NULL,
@@ -31,7 +29,6 @@ CREATE TABLE IF NOT EXISTS `pokemon_bcd`.`Especie` (
     ON UPDATE NO ACTION)
 ENGINE = InnoDB;
 
--- Tabela representando a Evolução da Espécie de Pokémon
 CREATE TABLE IF NOT EXISTS `pokemon_bcd`.`EvolucaoEspecie` (
   `idEvolucaoEspecie` INT NOT NULL AUTO_INCREMENT,
   `idEspecieAtual` INT NULL,
@@ -50,7 +47,6 @@ CREATE TABLE IF NOT EXISTS `pokemon_bcd`.`EvolucaoEspecie` (
     ON UPDATE NO ACTION)
 ENGINE = InnoDB;
 
--- Tabela representando o Jogador de Pokémon.
 CREATE TABLE IF NOT EXISTS `pokemon_bcd`.`Jogador` (
   `idJogador` INT NOT NULL AUTO_INCREMENT,
   `nickname` VARCHAR(45) NULL,
@@ -61,7 +57,6 @@ CREATE TABLE IF NOT EXISTS `pokemon_bcd`.`Jogador` (
   PRIMARY KEY (`idJogador`))
 ENGINE = InnoDB;
 
--- Tabela representando a Carta de Pokémon.
 CREATE TABLE IF NOT EXISTS `pokemon_bcd`.`Carta` (
   `idCarta` INT NOT NULL AUTO_INCREMENT,
   `nivel` INT NULL,
@@ -83,7 +78,6 @@ CREATE TABLE IF NOT EXISTS `pokemon_bcd`.`Carta` (
     ON UPDATE NO ACTION)
 ENGINE = InnoDB;
 
--- Tabela representando a evolução da carta de Pokémon.
 CREATE TABLE IF NOT EXISTS `pokemon_bcd`.`EvolucaoCarta` (
   `idEvolucaoCarta` INT NOT NULL AUTO_INCREMENT,
   `idEspecieAtual` INT NULL,
@@ -108,7 +102,6 @@ CREATE TABLE IF NOT EXISTS `pokemon_bcd`.`EvolucaoCarta` (
   	ON UPDATE NO ACTION)
 ENGINE = InnoDB;
 
--- Tabela representando a Transferência de cartas do jogo.
 CREATE TABLE IF NOT EXISTS `pokemon_bcd`.`Transferencia` (
   `idTransferencia` INT NOT NULL AUTO_INCREMENT,
   `idJogadorAtual` INT NULL,
@@ -135,7 +128,6 @@ CREATE TABLE IF NOT EXISTS `pokemon_bcd`.`Transferencia` (
     ON UPDATE NO ACTION)  
 ENGINE = InnoDB;
 
--- Tabela representando o Histórico de Batalha e Batalha também.
 CREATE TABLE IF NOT EXISTS `pokemon_bcd`.`HistoricoBatalha` (
   `idHistoricoBatalha` INT NOT NULL AUTO_INCREMENT,
   `dataHora` DATE NULL,

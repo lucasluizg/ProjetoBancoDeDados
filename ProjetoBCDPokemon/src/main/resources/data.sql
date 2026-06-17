@@ -1,3 +1,5 @@
+SET FOREIGN_KEY_CHECKS = 0;
+
 -- Tabela Grupo
 INSERT INTO Grupo(nome) VALUES('Fogo');
 INSERT INTO Grupo(nome) VALUES('Água');
@@ -437,3 +439,12 @@ VALUES (1, 0, (SELECT idEspecie FROM Especie WHERE nome='Machop'), 12);
 
 INSERT INTO Carta(nivel, vitoriasAtuais, idEspecie, idJogador)
 VALUES (1, 0, (SELECT idEspecie FROM Especie WHERE nome='Aron'), 12);
+
+
+INSERT INTO Especie(nome, ataqueBase, defesaBase, hpBase, raridade, vitoriaEvolucao, idGrupo)
+VALUES('Mewtwo', 110, 90, 106, 'alta', NULL, 5);
+
+INSERT INTO Carta(nivel, vitoriasAtuais, idEspecie, idJogador)
+VALUES (5, 1, (SELECT idEspecie FROM Especie WHERE nome='Mewtwo'), 12);
+
+SET FOREIGN_KEY_CHECKS = 1;

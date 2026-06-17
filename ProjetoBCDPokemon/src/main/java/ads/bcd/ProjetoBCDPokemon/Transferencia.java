@@ -3,32 +3,30 @@ package ads.bcd.ProjetoBCDPokemon;
 import jakarta.persistence.*;
 import lombok.Getter;
 import lombok.Setter;
-
 import java.time.LocalDate;
 
-@Entity
-@Table(name = "Transferencia", schema = "pokemon_bcd")
 @Getter
 @Setter
+@Entity
+@Table(name = "Transferencia")
 public class Transferencia {
-
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
-    @Column(name = "idTransferencia")
+    @Column(name = "idTransferencia", nullable = false)
     private Integer id;
 
     @Column(name = "dataTransferencia")
     private LocalDate dataTransferencia;
 
-    @ManyToOne
-    @JoinColumn(name = "idJogadorAtual")
-    private Jogador jogadorAtual;
+    @ManyToOne(fetch = FetchType.LAZY, optional = false)
+    @JoinColumn(name = "idJogadorAtual", nullable = false)
+    private Jogador origem;
 
-    @ManyToOne
-    @JoinColumn(name = "idJogadorProximo")
-    private Jogador jogadorProximo;
+    @ManyToOne(fetch = FetchType.LAZY, optional = false)
+    @JoinColumn(name = "idJogadorProximo", nullable = false)
+    private Jogador destino;
 
-    @ManyToOne
+    @ManyToOne(fetch = FetchType.LAZY, optional = false)
     @JoinColumn(name = "idCarta", nullable = false)
     private Carta carta;
 }

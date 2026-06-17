@@ -1,59 +1,69 @@
 package ads.bcd.ProjetoBCDPokemon;
 
-import jakarta.transaction.Transactional;
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.CommandLineRunner;
 import org.springframework.stereotype.Component;
-
-import java.util.Optional;
+import java.util.List;
 
 @Component
 public class TesteComponent implements CommandLineRunner {
 
-    // Repositórios
-    @Autowired private CartaRepository cartaRepository;
-    @Autowired private EspecieRepository especieRepository;
-    @Autowired private JogadorRepository jogadorRepository;
+    private final JogadorRepository jogadorRepository;
+    private final GrupoRepository grupoRepository;
+    private final TransferenciaRepository transferenciaRepository;
+
+    public TesteComponent(JogadorRepository jogadorRepository, 
+                          GrupoRepository grupoRepository, 
+                          TransferenciaRepository transferenciaRepository) {
+        this.jogadorRepository = jogadorRepository;
+        this.grupoRepository = grupoRepository;
+        this.transferenciaRepository = transferenciaRepository;
+    }
 
     @Override
-    @Transactional
     public void run(String... args) throws Exception {
-        rodarTestes();
-    }
+        System.out.println("\n========= INICIANDO TESTES DO SISTEMA POKÉMON TCG =========");
 
-    @Transactional
-    public void rodarTestes() {
-        System.out.println("Implementação das batalhas: ");
+        try {
+            System.out.println("\n [7.1] RANKING DE JOGADORES (ORDENADO POR VITÓRIAS):");
+            List<Jogador> ranking = jogadorRepository.findByOrderByVitoriasDesc();
+            if (ranking.isEmpty()) {
+                System.out.println("Nenhum jogador encontrado. O banco pode estar vazio.");
+            } else {
+                ranking.forEach(j -> System.out.println(" - Nickname: " + j.getNickname() + " | Vitórias: " + j.getVitorias()));
+            }
 
-        batalha(buscarCarta(23), buscarCarta(39));
+            System.out.println("\n[7.7 / 8] JOGADOR COM MAIOR PODER TOTAL ACUMULADO:");
+            List<Jogador> topoPoder = jogadorRepository.findJogadorComMaiorPoderTotal();
+            if (!topoPoder.isEmpty()) {
+                System.out.println(" Maior Poder: " + topoPoder.get(0).getNickname());
+            } else {
+                System.out.println(" Nenhuma carta ou poder calculado.");
+            }
 
-    }
+            System.out.println("\n[7.7] CARTAS DE RARIDADE ALTA MAIS TRANSFERIDAS:");
+            List<Object[]> maisTransferidas = transferenciaRepository.findCartasLendariasMaisTransferidas();
+            if (maisTransferidas.isEmpty()) {
+                System.out.println(" ℹNenhuma transferência registrada para cartas de raridade 'alta'.");
+            } else {
+                for (Object[] linha : maisTransferidas) {
+                    System.out.println(" - Pokémon: " + linha[0] + " | Total Transferências: " + linha[1]);
+                }
+            }
 
-    // Batalha pega duas cartas, pega as espécies delas pelo id calcula o ataque do atacante e a defesa do defensor.
-    // e gera o resultado.
-    public void batalha(Carta atacante, Carta defensor) {
-        int poderAtacante = atacante.getIdEspecie().getAtaqueBase() * atacante.getNivel();
-        int poderDefensor = defensor.getIdEspecie().getDefesaBase() * defensor.getNivel();
+            System.out.println("\n[8] GRUPO COM MAIOR TAXA DE VITÓRIAS:");
+            List<Object[]> gruposTop = grupoRepository.findGrupoComMaiorTaxaDeVitorias();
+            if (!gruposTop.isEmpty()) {
+                Object[] top = gruposTop.get(0);
+                System.out.println(" Grupo: " + top[0] + " | Total de Vitórias Acumuladas: " + top[1]);
+            } else {
+                System.out.println("Sem dados de vitórias por grupo.");
+            }
 
-        int resultado = poderAtacante - poderDefensor;
-
-        if (resultado > 0) {
-            System.out.println("O atacante " + atacante.getIdJogador().getNickname()
-                            + " ganhou do defensor por " + resultado + " pontos!");
-        } else if (resultado == 0) {
-            System.out.println("O resultado da batalha foi um empate!");
-        } else {
-            int resultadoDefesa = resultado * -1;
-            System.out.println("O defensor ganhou do atacante por " + resultadoDefesa + " pontos!");
+        } catch (Exception e) {
+            System.err.println("\nERRO AO EXECUTAR AS CONSULTAS DO BANCO DE DADOS:");
+            e.printStackTrace();
         }
 
+        System.out.println("\n========= FIM DOS TESTES POKÉMON TCG =========");
     }
-
-    // Método para buscar a carta pelo id dela.
-    public Carta buscarCarta(int id) {
-        return cartaRepository.findById(id)
-                .orElseThrow(() ->
-                        new RuntimeException("Carta " + id + " não encontrada"));
-    }
-
 }

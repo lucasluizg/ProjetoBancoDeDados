@@ -7,7 +7,7 @@ import lombok.Setter;
 @Getter
 @Setter
 @Entity
-@Table(name = "EvolucaoEspecie", schema = "pokemon_bcd")
+@Table(name = "EvolucaoEspecie")
 public class EvolucaoEspecie {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
