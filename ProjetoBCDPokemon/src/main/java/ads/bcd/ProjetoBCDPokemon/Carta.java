@@ -11,6 +11,7 @@ public class Carta {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     @Column(name = "idCarta", nullable = false)
+
     private Integer id;
 
     @Column(name = "nivel")

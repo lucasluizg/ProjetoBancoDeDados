@@ -6,18 +6,29 @@ import lombok.Setter;
 
 import java.time.LocalDate;
 
-@Getter
-@Setter
 @Entity
 @Table(name = "Transferencia", schema = "pokemon_bcd")
+@Getter
+@Setter
 public class Transferencia {
+
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
-    @Column(name = "idTransferencia", nullable = false)
+    @Column(name = "idTransferencia")
     private Integer id;
 
     @Column(name = "dataTransferencia")
     private LocalDate dataTransferencia;
 
+    @ManyToOne
+    @JoinColumn(name = "idJogadorAtual")
+    private Jogador jogadorAtual;
 
+    @ManyToOne
+    @JoinColumn(name = "idJogadorProximo")
+    private Jogador jogadorProximo;
+
+    @ManyToOne
+    @JoinColumn(name = "idCarta", nullable = false)
+    private Carta carta;
 }

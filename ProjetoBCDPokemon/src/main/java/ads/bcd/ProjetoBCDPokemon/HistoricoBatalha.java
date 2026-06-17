@@ -6,34 +6,34 @@ import lombok.Setter;
 
 import java.time.LocalDate;
 
+@Entity
+@Table(name = "HistoricoBatalha", schema = "pokemon_bcd")
 @Getter
 @Setter
-@Entity
 public class HistoricoBatalha {
+
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
-    @Column(name = "idHistoricoBatalha", nullable = false)
     private Integer id;
 
-    @Column(name = "dataHora")
     private LocalDate dataHora;
-
-    @Column(name = "poder")
     private Integer poder;
-
-    @Column(name = "resultado", length = 45)
     private String resultado;
-
-    @Column(name = "resultadoEmpate")
     private Integer resultadoEmpate;
 
-    @ManyToOne(fetch = FetchType.LAZY)
+    @ManyToOne
     @JoinColumn(name = "idMandante")
-    private Jogador idMandante;
+    private Jogador mandante;
 
-    @ManyToOne(fetch = FetchType.LAZY)
+    @ManyToOne
     @JoinColumn(name = "idVisitante")
-    private Jogador idVisitante;
+    private Jogador visitante;
 
+    @ManyToOne
+    @JoinColumn(name = "idCartaMandante")
+    private Carta cartaMandante;
 
+    @ManyToOne
+    @JoinColumn(name = "idCartaVisitante")
+    private Carta cartaVisitante;
 }

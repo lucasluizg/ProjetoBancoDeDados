@@ -32,7 +32,10 @@ public class TesteComponent implements CommandLineRunner {
     // Batalha pega duas cartas, pega as espécies delas pelo id calcula o ataque do atacante e a defesa do defensor.
     // e gera o resultado.
     public void batalha(Carta atacante, Carta defensor) {
-        int resultado = atacante.getIdEspecie().getAtaqueBase() - defensor.getIdEspecie().getDefesaBase();
+        int poderAtacante = atacante.getIdEspecie().getAtaqueBase() * atacante.getNivel();
+        int poderDefensor = defensor.getIdEspecie().getDefesaBase() * defensor.getNivel();
+
+        int resultado = poderAtacante - poderDefensor;
 
         if (resultado > 0) {
             System.out.println("O atacante " + atacante.getIdJogador().getNickname()
@@ -48,9 +51,9 @@ public class TesteComponent implements CommandLineRunner {
 
     // Método para buscar a carta pelo id dela.
     public Carta buscarCarta(int id) {
-        Optional<Carta> cartaBuscada = cartaRepository.findById(id);
-
-        return cartaBuscada.get();
+        return cartaRepository.findById(id)
+                .orElseThrow(() ->
+                        new RuntimeException("Carta " + id + " não encontrada"));
     }
 
 }
