@@ -14,6 +14,7 @@ public class HistoricoBatalha {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
+    @Column(name = "idHistoricoBatalha")
     private Integer id;
 
     private LocalDate dataHora;

@@ -11,12 +11,13 @@ public interface JogadorRepository extends CrudRepository<Jogador, Integer> {
     List<Jogador> findByOrderByVitoriasDesc();
 
     // Correção: Ajustado os nomes das tabelas e colunas para o padrão de banco de dados (snake_case)
-    @Query(value = "SELECT j.* FROM jogador j " +
-            "JOIN carta c ON c.id_jogador = j.id_jogador " +
-            "JOIN especie e ON c.id_especie = e.id_especie " +
-            "GROUP BY j.id_jogador " +
-            "ORDER BY SUM((e.ataque_base + e.defesa_base + e.hp_base) * c.nivel) DESC LIMIT 1",
-            nativeQuery = true)
+
+    @Query(value = "SELECT j.* FROM Jogador j " +
+            "JOIN Carta c ON c.idJogador = j.idJogador " +
+            "JOIN Especie e ON e.idEspecie = c.idEspecie " +
+            "GROUP BY j.idJogador " +
+            "ORDER BY SUM(e.ataqueBase + e.defesaBase + e.hpBase) DESC " +
+            "LIMIT 1", nativeQuery = true)
     List<Jogador> findJogadorComMaiorPoderTotal();
 
     // Correção alternativa: Se você preferir não arriscar os nomes das colunas,
