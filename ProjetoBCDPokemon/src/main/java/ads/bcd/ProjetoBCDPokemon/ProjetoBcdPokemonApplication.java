@@ -11,6 +11,7 @@ public class ProjetoBcdPokemonApplication {
 	public static void main(String[] args) {
 		SpringApplication.run(ProjetoBcdPokemonApplication.class, args);
 	}
-	
+
+
 
 }

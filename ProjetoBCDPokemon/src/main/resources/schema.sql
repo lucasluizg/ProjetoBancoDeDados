@@ -68,7 +68,7 @@ CREATE TABLE IF NOT EXISTS Carta (
     CONSTRAINT fk_Carta_Jogador1
         FOREIGN KEY (idJogador)
         REFERENCES Jogador (idJogador)
-        ON DELETE NO ACTION
+        ON DELETE CASCADE
         ON UPDATE NO ACTION
 ) ENGINE = InnoDB;
 
@@ -111,7 +111,7 @@ CREATE TABLE IF NOT EXISTS EvolucaoCarta (
     CONSTRAINT fk_EvolucaoCarta_idCarta1
         FOREIGN KEY (idCarta)
         REFERENCES Carta(idCarta)
-        ON DELETE NO ACTION
+        ON DELETE CASCADE
         ON UPDATE NO ACTION
 ) ENGINE = InnoDB;
 
@@ -127,17 +127,17 @@ CREATE TABLE IF NOT EXISTS Transferencia (
     CONSTRAINT fk_Transferencia_Carta1
         FOREIGN KEY (idCarta)
         REFERENCES Carta (idCarta)
-        ON DELETE NO ACTION
+        ON DELETE CASCADE
         ON UPDATE NO ACTION,
     CONSTRAINT fk_Transferencia_idJogadorAtual1
         FOREIGN KEY (idJogadorAtual)
         REFERENCES Jogador (idJogador)
-        ON DELETE NO ACTION
+        ON DELETE CASCADE
         ON UPDATE NO ACTION,
     CONSTRAINT fk_Transferencia_idJogadorProximo1
         FOREIGN KEY (idJogadorProximo)
         REFERENCES Jogador (idJogador)
-        ON DELETE NO ACTION
+        ON DELETE CASCADE
         ON UPDATE NO ACTION
 ) ENGINE = InnoDB;
 
@@ -158,22 +158,22 @@ CREATE TABLE IF NOT EXISTS HistoricoBatalha (
     CONSTRAINT fk_HistoricoBatalha_idMandante1
         FOREIGN KEY (idMandante)
         REFERENCES Jogador (idJogador)
-        ON DELETE NO ACTION
+        ON DELETE CASCADE
         ON UPDATE NO ACTION,
     CONSTRAINT fk_HistoricoBatalha_idVisitante1
         FOREIGN KEY (idVisitante)
         REFERENCES Jogador (idJogador)
-        ON DELETE NO ACTION
+        ON DELETE CASCADE
         ON UPDATE NO ACTION,
     CONSTRAINT fk_HistoricoBatalha_idCartaMandante1
         FOREIGN KEY (idCartaMandante)
         REFERENCES Carta (idCarta)
-        ON DELETE NO ACTION
+        ON DELETE CASCADE
         ON UPDATE NO ACTION,
     CONSTRAINT fk_HistoricoBatalha_idCartaVisitante1
         FOREIGN KEY (idCartaVisitante)
         REFERENCES Carta (idCarta)
-        ON DELETE NO ACTION
+        ON DELETE CASCADE
         ON UPDATE NO ACTION
 ) ENGINE = InnoDB;
 

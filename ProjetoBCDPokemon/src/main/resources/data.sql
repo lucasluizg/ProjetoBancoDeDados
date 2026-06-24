@@ -440,11 +440,106 @@ VALUES (1, 0, (SELECT idEspecie FROM Especie WHERE nome='Machop'), 12);
 INSERT INTO Carta(nivel, vitoriasAtuais, idEspecie, idJogador)
 VALUES (1, 0, (SELECT idEspecie FROM Especie WHERE nome='Aron'), 12);
 
+-- Partidas registradas:
+INSERT INTO HistoricoBatalha
+(dataHora, poder, resultado, resultadoEmpate, idMandante, idVisitante, idCartaMandante, idCartaVisitante)
+VALUES
+    ('2026-01-10', 117, 'Mandante', 0, 1, 2, 1, 6),
 
-INSERT INTO Especie(nome, ataqueBase, defesaBase, hpBase, raridade, vitoriaEvolucao, idGrupo)
-VALUES('Mewtwo', 110, 90, 106, 'alta', NULL, 5);
+    ('2026-01-11', 122, 'Visitante', 0, 3, 4, 11, 18),
 
-INSERT INTO Carta(nivel, vitoriasAtuais, idEspecie, idJogador)
-VALUES (5, 1, (SELECT idEspecie FROM Especie WHERE nome='Mewtwo'), 12);
+    ('2026-01-12', 135, 'Mandante', 0, 5, 6, 21, 27),
+
+    ('2026-01-13', 128, 'Visitante', 0, 7, 8, 31, 37),
+
+    ('2026-01-14', 119, 'Mandante', 0, 9, 10, 41, 46),
+
+    ('2026-01-15', 140, 'Visitante', 0, 11, 12, 51, 56),
+
+    ('2026-01-16', 121, 'Mandante', 0, 1, 3, 2, 12),
+
+    ('2026-01-17', 126, 'Visitante', 0, 2, 4, 7, 19),
+
+    ('2026-01-18', 133, 'Mandante', 0, 5, 7, 22, 32),
+
+    ('2026-01-19', 125, 'Visitante', 0, 6, 8, 28, 38),
+
+    ('2026-01-20', 118, 'Mandante', 0, 9, 11, 42, 52),
+
+    ('2026-01-21', 136, 'Visitante', 0, 10, 12, 47, 57),
+
+    ('2026-01-22', 124, 'Mandante', 0, 1, 4, 3, 20),
+
+    ('2026-01-23', 129, 'Visitante', 0, 2, 5, 8, 23),
+
+    ('2026-01-24', 138, 'Mandante', 0, 3, 6, 13, 29),
+
+    ('2026-01-25', 127, 'Visitante', 0, 7, 10, 33, 48),
+
+    ('2026-01-26', 120, 'Mandante', 0, 8, 11, 39, 53),
+
+    ('2026-01-27', 142, 'Visitante', 0, 9, 12, 43, 58),
+
+    ('2026-01-28', 123, 'Empate', 1, 1, 5, 4, 24),
+
+    ('2026-01-29', 131, 'Mandante', 0, 2, 6, 9, 30),
+
+    ('2026-01-30', 137, 'Visitante', 0, 3, 7, 14, 34),
+
+    ('2026-01-31', 126, 'Mandante', 0, 4, 8, 16, 40),
+
+    ('2026-02-01', 134, 'Visitante', 0, 5, 11, 25, 54),
+
+    ('2026-02-02', 141, 'Mandante', 0, 10, 12, 50, 60);
+
+INSERT INTO Transferencia
+(idJogadorAtual, idJogadorProximo, dataTransferencia, idCarta)
+VALUES
+    (1, 2, '2026-02-05', 5),
+
+    (3, 4, '2026-02-06', 15),
+
+    (5, 6, '2026-02-07', 25),
+
+    (7, 8, '2026-02-08', 35),
+
+    (9, 10, '2026-02-09', 45),
+
+    (11, 12, '2026-02-10', 55),
+
+    (2, 5, '2026-02-11', 8),
+
+    (4, 7, '2026-02-12', 18),
+
+    (6, 9, '2026-02-13', 28),
+
+    (8, 11, '2026-02-14', 38),
+
+    (10, 1, '2026-02-15', 48),
+
+    (12, 3, '2026-02-16', 58);
+
+-- Atualiza vitórias e derrotas dos jogadores baseado no histórico
+UPDATE Jogador j
+SET vitorias = (
+    SELECT COUNT(*) FROM HistoricoBatalha h
+    WHERE (h.idMandante = j.idJogador AND h.resultado = 'Mandante')
+       OR (h.idVisitante = j.idJogador AND h.resultado = 'Visitante')
+);
+
+UPDATE Jogador j
+SET derrotas = (
+    SELECT COUNT(*) FROM HistoricoBatalha h
+    WHERE (h.idMandante = j.idJogador AND h.resultado = 'Visitante')
+       OR (h.idVisitante = j.idJogador AND h.resultado = 'Mandante')
+);
+
+-- Atualiza vitórias atuais das cartas
+UPDATE Carta c
+SET vitoriasAtuais = (
+    SELECT COUNT(*) FROM HistoricoBatalha h
+    WHERE (h.idCartaMandante = c.idCarta AND h.resultado = 'Mandante')
+       OR (h.idCartaVisitante = c.idCarta AND h.resultado = 'Visitante')
+);
 
 SET FOREIGN_KEY_CHECKS = 1;

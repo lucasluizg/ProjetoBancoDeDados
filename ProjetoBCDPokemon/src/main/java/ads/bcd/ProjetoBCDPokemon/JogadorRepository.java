@@ -22,4 +22,11 @@ public interface JogadorRepository extends CrudRepository<Jogador, Integer> {
 
     // Correção alternativa: Se você preferir não arriscar os nomes das colunas,
     // mude o retorno para Object[] e altere o TesteComponent (como vimos antes)
+
+    @Query(value = "SELECT j.nickname FROM Jogador j " +
+                   "JOIN Carta c ON c.idJogador = j.idJogador " +
+                   "JOIN Especie e ON e.idEspecie = c.idEspecie " +
+                   "GROUP BY j.idJogador " +
+                   "HAVING COUNT(DISTINCT LOWER(e.raridade)) >= 3", nativeQuery = true)
+    List<String> findJogadoresComTodasRaridades();
 }

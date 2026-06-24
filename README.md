@@ -29,3 +29,5 @@ Abra a pasta aonde o arquivo docker.compose.yml está localizada. Execute no ter
 Após isso abra o MySQLWorkbench crie uma nova conexão com o usuário 'root' e a senha 'senhaRoot'. Após isso compile o código SQL.
 
 No Intellij vá na direita em 'Database', selecione o símbolo '+' e vá em 'Import Data Sources' escolha como opção de banco de dados o 'MySQL' e está tudo pronto.
+
+Caso queira rodar pelo terminal, vá na pasta 'ProjetoBCDPokemkon' entre pelo terminal e rode o comando './gradlew bootRun'.

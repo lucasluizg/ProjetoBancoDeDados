@@ -41,9 +41,19 @@ public class BatalhaService {
         Carta cartaJ1 = cartasJ1.get(random.nextInt(cartasJ1.size()));
         Carta cartaJ2 = cartasJ2.get(random.nextInt(cartasJ2.size()));
 
-        // Cálculo do poder: (Atributos Base da Espécie) * Nível da Carta
-        int poderJ1 = (cartaJ1.getIdEspecie().getAtaqueBase() + cartaJ1.getIdEspecie().getDefesaBase() + cartaJ1.getIdEspecie().getHpBase()) * cartaJ1.getNivel();
-        int poderJ2 = (cartaJ2.getIdEspecie().getAtaqueBase() + cartaJ2.getIdEspecie().getDefesaBase() + cartaJ2.getIdEspecie().getHpBase()) * cartaJ2.getNivel();
+        // Cálculo do poder: Sorteia entre Ataque e Defesa, e multiplica pelo Nível da Carta
+        boolean isAtaque = random.nextBoolean();
+        int poderJ1;
+        int poderJ2;
+        String tipoBatalha = isAtaque ? "Ataque" : "Defesa";
+
+        if (isAtaque) {
+            poderJ1 = cartaJ1.getIdEspecie().getAtaqueBase() * cartaJ1.getNivel();
+            poderJ2 = cartaJ2.getIdEspecie().getAtaqueBase() * cartaJ2.getNivel();
+        } else {
+            poderJ1 = cartaJ1.getIdEspecie().getDefesaBase() * cartaJ1.getNivel();
+            poderJ2 = cartaJ2.getIdEspecie().getDefesaBase() * cartaJ2.getNivel();
+        }
 
         HistoricoBatalha historico = new HistoricoBatalha();
         historico.setDataHora(LocalDate.now());
@@ -57,20 +67,20 @@ public class BatalhaService {
         if (poderJ1 > poderJ2) {
             processarFimDaPartida(j1, j2, cartaJ1, cartaJ2);
             historico.setPoder(poderJ1);
-            historico.setResultado("Vitória de " + j1.getNickname());
+            historico.setResultado("Vitória de " + j1.getNickname() + " em " + tipoBatalha);
             historico.setResultadoEmpate(0);
-            resultadoFinal = "Vencedor: " + j1.getNickname();
+            resultadoFinal = "Vencedor: " + j1.getNickname() + " | Tipo: " + tipoBatalha + " | Poder: " + poderJ1 + " vs " + poderJ2;
         } else if (poderJ2 > poderJ1) {
             processarFimDaPartida(j2, j1, cartaJ2, cartaJ1);
             historico.setPoder(poderJ2);
-            historico.setResultado("Vitória de " + j2.getNickname());
+            historico.setResultado("Vitória de " + j2.getNickname() + " em " + tipoBatalha);
             historico.setResultadoEmpate(0);
-            resultadoFinal = "Vencedor: " + j2.getNickname();
+            resultadoFinal = "Vencedor: " + j2.getNickname() + " | Tipo: " + tipoBatalha + " | Poder: " + poderJ2 + " vs " + poderJ1;
         } else {
             historico.setPoder(poderJ1);
-            historico.setResultado("Empate");
+            historico.setResultado("Empate em " + tipoBatalha);
             historico.setResultadoEmpate(1);
-            resultadoFinal = "Empate técnico!";
+            resultadoFinal = "Empate técnico! Tipo: " + tipoBatalha + " | Poder igual: " + poderJ1;
         }
 
         historicoBatalhaRepository.save(historico);
@@ -126,5 +136,13 @@ public class BatalhaService {
                 carta.setVitoriasAtuais(0);
             }
         }
+    }
+
+    public Iterable<HistoricoBatalha> listarHistorico() {
+        return historicoBatalhaRepository.findAll();
+    }
+
+    public Iterable<EvolucaoCarta> listarEvolucoes() {
+        return evolucaoCartaRepository.findAll();
     }
 }
