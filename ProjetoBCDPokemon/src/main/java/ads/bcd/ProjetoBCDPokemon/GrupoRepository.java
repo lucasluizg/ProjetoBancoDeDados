@@ -4,9 +4,12 @@ import org.springframework.data.jpa.repository.Query;
 import org.springframework.data.repository.CrudRepository;
 import org.springframework.stereotype.Repository;
 import java.util.List;
+import java.util.Optional;
 
 @Repository
 public interface GrupoRepository extends CrudRepository<Grupo, Integer> {
+
+    Optional<Grupo> findByNomeIgnoreCase(String nome);
 
     // Nota: Mudado para 'g.Nome' para bater com o VARCHAR(45) do seu SQL
     @Query(value = "SELECT g.Nome, SUM(c.vitoriasAtuais) as total_vitorias FROM Grupo g " +

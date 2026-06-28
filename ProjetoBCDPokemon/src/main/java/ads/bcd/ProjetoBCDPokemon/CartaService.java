@@ -43,6 +43,7 @@ public class CartaService {
         Iterable<Carta> cartas = cartaRepository.findByJogadorId(idJogador);
         cartas.forEach(c -> {
             c.getIdEspecie().getNome(); // Initialize proxy
+            c.getIdEspecie().getIdGrupo().getNome(); // Initialize proxy
             c.getIdJogador().getNickname(); // Initialize proxy
         });
         return cartas;

@@ -11,6 +11,7 @@ public class TesteComponent implements CommandLineRunner {
     private final EspecieService especieService;
     private final JogadorRepository jogadorRepository;
     private final GrupoRepository grupoRepository;
+    private final EspecieRepository especieRepository;
     private final TransferenciaRepository transferenciaRepository;
     private final CartaRepository cartaRepository;
     private final BatalhaService batalhaService;
@@ -21,6 +22,7 @@ public class TesteComponent implements CommandLineRunner {
                           EspecieService especieService,
                           JogadorRepository jogadorRepository,
                           GrupoRepository grupoRepository,
+                          EspecieRepository especieRepository,
                           TransferenciaRepository transferenciaRepository,
                           CartaRepository cartaRepository,
                           BatalhaService batalhaService,
@@ -30,6 +32,7 @@ public class TesteComponent implements CommandLineRunner {
         this.especieService = especieService;
         this.jogadorRepository = jogadorRepository;
         this.grupoRepository = grupoRepository;
+        this.especieRepository = especieRepository;
         this.transferenciaRepository = transferenciaRepository;
         this.cartaRepository = cartaRepository;
         this.batalhaService = batalhaService;
@@ -54,7 +57,7 @@ public class TesteComponent implements CommandLineRunner {
 
             try {
                 if (!scanner.hasNextLine()) {
-                    System.out.println("❌ Entrada padrão indisponível. Saindo...");
+                    System.out.println("Entrada padrão indisponível. Saindo...");
                     break;
                 }
                 String input = scanner.nextLine();
@@ -78,14 +81,14 @@ public class TesteComponent implements CommandLineRunner {
                         menuRelatorio(scanner);
                         break;
                     case 0:
-                        System.out.println("👋 Saindo...");
+                        System.out.println("Saindo...");
                         System.exit(0);
                         break;
                     default:
-                        System.out.println("❌ Opção inválida!");
+                        System.out.println("Opção inválida!");
                 }
             } catch (Exception e) {
-                System.out.println("❌ Erro: " + e.getMessage());
+                System.out.println("Erro: " + e.getMessage());
             }
         }
     }
@@ -113,12 +116,17 @@ public class TesteComponent implements CommandLineRunner {
                     case 1:
                         System.out.print("Digite o nickname do novo jogador: ");
                         String nick = scanner.nextLine();
-                        System.out.print("Digite o ID da Espécie inicial (ou deixe em branco para nenhuma): ");
+                        System.out.print("Digite o nome da Espécie inicial (ou deixe em branco para nenhuma): ");
                         String especieInput = scanner.nextLine();
-                        Integer idEspecie = especieInput.trim().isEmpty() ? null : Integer.parseInt(especieInput);
+                        Integer idEspecie = null;
+                        if (!especieInput.trim().isEmpty()) {
+                            Especie especie = especieRepository.findByNomeIgnoreCase(especieInput.trim())
+                                .orElseThrow(() -> new IllegalArgumentException("Espécie não encontrada: " + especieInput));
+                            idEspecie = especie.getId();
+                        }
 
                         Jogador cadastrado = jogadorService.cadastrarJogador(nick, idEspecie);
-                        System.out.println("✅ Jogador cadastrado com sucesso! ID: " + cadastrado.getId());
+                        System.out.println("Jogador cadastrado com sucesso! ID: " + cadastrado.getId());
                         break;
                     case 2:
                         System.out.println("\n--- LISTA DE JOGADORES ---");
@@ -128,27 +136,33 @@ public class TesteComponent implements CommandLineRunner {
                         );
                         break;
                     case 3:
-                        System.out.print("Digite o ID do jogador a atualizar: ");
-                        int idUpdate = Integer.parseInt(scanner.nextLine());
+                        System.out.print("Digite o nickname do jogador a atualizar: ");
+                        String nickBusca = scanner.nextLine();
+                        Jogador jogadorUpdate = jogadorRepository.findByNicknameIgnoreCase(nickBusca)
+                            .orElseThrow(() -> new IllegalArgumentException("Jogador não encontrado: " + nickBusca));
                         System.out.print("Digite o novo nickname: ");
                         String novoNick = scanner.nextLine();
 
-                        Jogador atualizado = jogadorService.atualizarJogador(idUpdate, novoNick);
-                        System.out.println("✅ Jogador atualizado com sucesso! Novo Nickname: " + atualizado.getNickname());
+                        Jogador atualizado = jogadorService.atualizarJogador(jogadorUpdate.getId(), novoNick);
+                        System.out.println("Jogador atualizado com sucesso! Novo Nickname: " + atualizado.getNickname());
                         break;
                     case 4:
-                        System.out.print("Digite o ID do jogador a deletar: ");
-                        int idDelete = Integer.parseInt(scanner.nextLine());
-                        jogadorService.deletarJogador(idDelete);
-                        System.out.println("✅ Jogador deletado com sucesso!");
+                        System.out.print("Digite o nickname do jogador a deletar: ");
+                        String nickDelete = scanner.nextLine();
+                        Jogador jogadorDelete = jogadorRepository.findByNicknameIgnoreCase(nickDelete)
+                            .orElseThrow(() -> new IllegalArgumentException("Jogador não encontrado: " + nickDelete));
+                        jogadorService.deletarJogador(jogadorDelete.getId());
+                        System.out.println("Jogador deletado com sucesso!");
                         break;
                     case 5:
-                        System.out.print("Digite o ID do jogador: ");
-                        int idEstat = Integer.parseInt(scanner.nextLine());
+                        System.out.print("Digite o nickname do jogador: ");
+                        String nickEstat = scanner.nextLine();
+                        Jogador jogadorEstat = jogadorRepository.findByNicknameIgnoreCase(nickEstat)
+                            .orElseThrow(() -> new IllegalArgumentException("Jogador não encontrado: " + nickEstat));
                         System.out.print("Foi uma vitória? (S/N): ");
                         boolean isVitoria = scanner.nextLine().trim().equalsIgnoreCase("S");
-                        jogadorService.atualizarEstatisticas(idEstat, isVitoria);
-                        System.out.println("✅ Estatísticas atualizadas com sucesso!");
+                        jogadorService.atualizarEstatisticas(jogadorEstat.getId(), isVitoria);
+                        System.out.println("Estatísticas atualizadas com sucesso!");
                         break;
                     case 6:
                         System.out.println("\n--- RANKING DE JOGADORES (Por Vitórias) ---");
@@ -158,13 +172,13 @@ public class TesteComponent implements CommandLineRunner {
                         );
                         break;
                     case 0:
-                        System.out.println("🔙 Voltando...");
+                        System.out.println("Voltando...");
                         break;
                     default:
-                        System.out.println("❌ Opção inválida!");
+                        System.out.println("Opção inválida!");
                 }
             } catch (Exception e) {
-                System.out.println("❌ Erro: " + e.getMessage());
+                System.out.println("Erro: " + e.getMessage());
             }
         }
     }
@@ -203,11 +217,13 @@ public class TesteComponent implements CommandLineRunner {
                         String raridade = scanner.nextLine();
                         System.out.print("Digite as Vitórias necessárias para Evolução: ");
                         int vit = Integer.parseInt(scanner.nextLine());
-                        System.out.print("Digite o ID do Grupo (ex: 1 para Grama/Planta): ");
-                        int idGrupo = Integer.parseInt(scanner.nextLine());
+                        System.out.print("Digite o nome do Grupo (Fogo, Água, Terra, Pedra, Lutador, Metal): ");
+                        String nomeGrupo = scanner.nextLine();
+                        Grupo grupo = grupoRepository.findByNomeIgnoreCase(nomeGrupo)
+                            .orElseThrow(() -> new IllegalArgumentException("Grupo não encontrado: " + nomeGrupo));
 
-                        Especie cadastrada = especieService.cadastrarEspecie(nome, atk, def, hp, raridade, vit, idGrupo);
-                        System.out.println("✅ Espécie cadastrada com sucesso! ID: " + cadastrada.getId());
+                        Especie cadastrada = especieService.cadastrarEspecie(nome, atk, def, hp, raridade, vit, grupo.getId());
+                        System.out.println("Espécie cadastrada com sucesso! ID: " + cadastrada.getId());
                         break;
                     case 2:
                         System.out.println("\n--- LISTA DE ESPÉCIES ---");
@@ -217,8 +233,10 @@ public class TesteComponent implements CommandLineRunner {
                         );
                         break;
                     case 3:
-                        System.out.print("Digite o ID da espécie a atualizar: ");
-                        int idUpdate = Integer.parseInt(scanner.nextLine());
+                        System.out.print("Digite o nome da espécie a atualizar: ");
+                        String nomeBusca = scanner.nextLine();
+                        Especie especieUpdate = especieRepository.findByNomeIgnoreCase(nomeBusca)
+                            .orElseThrow(() -> new IllegalArgumentException("Espécie não encontrada: " + nomeBusca));
                         System.out.print("Digite o novo nome (ou Enter para manter): ");
                         String novoNome = scanner.nextLine();
                         System.out.print("Digite o novo ATK (ou 0 para manter): ");
@@ -229,27 +247,33 @@ public class TesteComponent implements CommandLineRunner {
                         int novoHp = Integer.parseInt(scanner.nextLine());
 
                         Especie atualizada = especieService.atualizarEspecie(
-                                idUpdate, 
+                                especieUpdate.getId(), 
                                 novoNome.isEmpty() ? null : novoNome, 
                                 novoAtk == 0 ? null : novoAtk, 
                                 novoDef == 0 ? null : novoDef, 
                                 novoHp == 0 ? null : novoHp
                         );
-                        System.out.println("✅ Espécie atualizada com sucesso! Nome: " + atualizada.getNome());
+                        System.out.println("Espécie atualizada com sucesso! Nome: " + atualizada.getNome());
                         break;
                     case 4:
-                        System.out.print("Digite o ID da espécie a deletar: ");
-                        int idDelete = Integer.parseInt(scanner.nextLine());
-                        especieService.deletarEspecie(idDelete);
-                        System.out.println("✅ Espécie deletada com sucesso!");
+                        System.out.print("Digite o nome da espécie a deletar: ");
+                        String nomeDelete = scanner.nextLine();
+                        Especie especieDelete = especieRepository.findByNomeIgnoreCase(nomeDelete)
+                            .orElseThrow(() -> new IllegalArgumentException("Espécie não encontrada: " + nomeDelete));
+                        especieService.deletarEspecie(especieDelete.getId());
+                        System.out.println("Espécie deletada com sucesso!");
                         break;
                     case 5:
-                        System.out.print("Digite o ID da espécie atual: ");
-                        int idAtual = Integer.parseInt(scanner.nextLine());
-                        System.out.print("Digite o ID da próxima espécie (evolução): ");
-                        int idProxima = Integer.parseInt(scanner.nextLine());
-                        especieService.registrarEvolucao(idAtual, idProxima);
-                        System.out.println("✅ Cadeia evolutiva registrada com sucesso!");
+                        System.out.print("Digite o nome da espécie atual: ");
+                        String nomeAtual = scanner.nextLine();
+                        Especie especieAtual = especieRepository.findByNomeIgnoreCase(nomeAtual)
+                            .orElseThrow(() -> new IllegalArgumentException("Espécie não encontrada: " + nomeAtual));
+                        System.out.print("Digite o nome da próxima espécie (evolução): ");
+                        String nomeProxima = scanner.nextLine();
+                        Especie especieProxima = especieRepository.findByNomeIgnoreCase(nomeProxima)
+                            .orElseThrow(() -> new IllegalArgumentException("Espécie não encontrada: " + nomeProxima));
+                        especieService.registrarEvolucao(especieAtual.getId(), especieProxima.getId());
+                        System.out.println("Cadeia evolutiva registrada com sucesso!");
                         break;
                     case 6:
                         System.out.print("Digite a raridade (ex: Comum, Raro, Épico): ");
@@ -270,13 +294,13 @@ public class TesteComponent implements CommandLineRunner {
                         );
                         break;
                     case 0:
-                        System.out.println("🔙 Voltando...");
+                        System.out.println("Voltando...");
                         break;
                     default:
-                        System.out.println("❌ Opção inválida!");
+                        System.out.println("Opção inválida!");
                 }
             } catch (Exception e) {
-                System.out.println("❌ Erro: " + e.getMessage());
+                System.out.println("Erro: " + e.getMessage());
             }
         }
     }
@@ -304,10 +328,14 @@ public class TesteComponent implements CommandLineRunner {
 
                 switch (opcao) {
                     case 1:
-                        System.out.print("Digite o ID da Espécie (Pokémon): ");
-                        int idEspecie = Integer.parseInt(scanner.nextLine());
-                        System.out.print("Digite o ID do Jogador (Dono): ");
-                        int idJogador = Integer.parseInt(scanner.nextLine());
+                        System.out.print("Digite o nome da Espécie (Pokémon): ");
+                        String nomeEspecieCarta = scanner.nextLine();
+                        Especie espCarta = especieRepository.findByNomeIgnoreCase(nomeEspecieCarta)
+                            .orElseThrow(() -> new IllegalArgumentException("Espécie não encontrada: " + nomeEspecieCarta));
+                        System.out.print("Digite o nickname do Jogador (Dono): ");
+                        String nickDonoCarta = scanner.nextLine();
+                        Jogador donoCarta = jogadorRepository.findByNicknameIgnoreCase(nickDonoCarta)
+                            .orElseThrow(() -> new IllegalArgumentException("Jogador não encontrado: " + nickDonoCarta));
                         System.out.print("Digite o Nível Inicial (ou deixe em branco para 1): ");
                         String nivelIn = scanner.nextLine();
                         Integer nivel = nivelIn.trim().isEmpty() ? 1 : Integer.parseInt(nivelIn);
@@ -315,16 +343,18 @@ public class TesteComponent implements CommandLineRunner {
                         String vitIn = scanner.nextLine();
                         Integer vit = vitIn.trim().isEmpty() ? 0 : Integer.parseInt(vitIn);
 
-                        Carta cadastrada = cartaService.cadastrarCarta(nivel, vit, idEspecie, idJogador);
-                        System.out.println("✅ Carta cadastrada com sucesso! ID da Carta: " + cadastrada.getId());
+                        Carta cadastrada = cartaService.cadastrarCarta(nivel, vit, espCarta.getId(), donoCarta.getId());
+                        System.out.println("Carta cadastrada com sucesso! ID da Carta: " + cadastrada.getId());
                         break;
                     case 2:
-                        System.out.print("Digite o ID do Jogador para ver o inventário: ");
-                        int idDono = Integer.parseInt(scanner.nextLine());
-                        System.out.println("\n--- INVENTÁRIO DO JOGADOR " + idDono + " ---");
-                        cartaService.consultarInventario(idDono).forEach(c ->
-                                System.out.printf("ID Carta: %d | Pokémon: %s | Nível: %d | Vitórias: %d | Dono: %s%n",
-                                        c.getId(), c.getIdEspecie().getNome(), c.getNivel(), c.getVitoriasAtuais(), c.getIdJogador().getNickname())
+                        System.out.print("Digite o nickname do Jogador para ver o inventário: ");
+                        String nickDonoInv = scanner.nextLine();
+                        Jogador jogadorInv = jogadorRepository.findByNicknameIgnoreCase(nickDonoInv)
+                            .orElseThrow(() -> new IllegalArgumentException("Jogador não encontrado: " + nickDonoInv));
+                        System.out.println("\n--- INVENTÁRIO DO JOGADOR " + jogadorInv.getNickname() + " ---");
+                        cartaService.consultarInventario(jogadorInv.getId()).forEach(c ->
+                                System.out.printf("ID Carta: %d | Pokémon: %s | Grupo: %s | Nível: %d | Vitórias: %d | Dono: %s%n",
+                                        c.getId(), c.getIdEspecie().getNome(), c.getIdEspecie().getIdGrupo().getNome(), c.getNivel(), c.getVitoriasAtuais(), c.getIdJogador().getNickname())
                         );
                         break;
                     case 3:
@@ -333,7 +363,7 @@ public class TesteComponent implements CommandLineRunner {
                         System.out.print("Digite o novo Nível: ");
                         int novoNivel = Integer.parseInt(scanner.nextLine());
                         Carta cNivel = cartaService.atualizarNivel(idCartaNivel, novoNivel);
-                        System.out.println("✅ Nível atualizado! Novo nível: " + cNivel.getNivel());
+                        System.out.println("Nível atualizado! Novo nível: " + cNivel.getNivel());
                         break;
                     case 4:
                         System.out.print("Digite o ID da Carta: ");
@@ -341,21 +371,23 @@ public class TesteComponent implements CommandLineRunner {
                         System.out.print("Digite o novo total de Vitórias: ");
                         int novasVit = Integer.parseInt(scanner.nextLine());
                         Carta cVit = cartaService.atualizarVitorias(idCartaVit, novasVit);
-                        System.out.println("✅ Vitórias atualizadas! Total: " + cVit.getVitoriasAtuais());
+                        System.out.println("Vitórias atualizadas! Total: " + cVit.getVitoriasAtuais());
                         break;
                     case 5:
                         System.out.print("Digite o ID da Carta a ser transferida: ");
                         int idCartaTransf = Integer.parseInt(scanner.nextLine());
-                        System.out.print("Digite o ID do Novo Jogador (Dono): ");
-                        int idNovoDono = Integer.parseInt(scanner.nextLine());
-                        Carta cTransf = cartaService.associarCartaJogador(idCartaTransf, idNovoDono);
-                        System.out.println("✅ Carta transferida com sucesso para: " + cTransf.getIdJogador().getNickname());
+                        System.out.print("Digite o nickname do Novo Jogador (Dono): ");
+                        String nickNovoDono = scanner.nextLine();
+                        Jogador novoDono = jogadorRepository.findByNicknameIgnoreCase(nickNovoDono)
+                            .orElseThrow(() -> new IllegalArgumentException("Jogador não encontrado: " + nickNovoDono));
+                        Carta cTransf = cartaService.associarCartaJogador(idCartaTransf, novoDono.getId());
+                        System.out.println("Carta transferida com sucesso para: " + cTransf.getIdJogador().getNickname());
                         break;
                     case 6:
                         System.out.print("Digite o ID da Carta a ser deletada: ");
                         int idDel = Integer.parseInt(scanner.nextLine());
                         cartaService.deletarCarta(idDel);
-                        System.out.println("✅ Carta deletada com sucesso!");
+                        System.out.println("Carta deletada com sucesso!");
                         break;
                     case 7:
                         System.out.println("\n--- HISTÓRICO DE TRANSFERÊNCIAS ---");
@@ -376,13 +408,13 @@ public class TesteComponent implements CommandLineRunner {
                         });
                         break;
                     case 0:
-                        System.out.println("🔙 Voltando...");
+                        System.out.println("Voltando...");
                         break;
                     default:
-                        System.out.println("❌ Opção inválida!");
+                        System.out.println("Opção inválida!");
                 }
             } catch (Exception e) {
-                System.out.println("❌ Erro: " + e.getMessage());
+                System.out.println("Erro: " + e.getMessage());
             }
         }
     }
@@ -404,12 +436,16 @@ public class TesteComponent implements CommandLineRunner {
 
                 switch (opcao) {
                     case 1:
-                        System.out.print("Digite o ID do Jogador 1: ");
-                        int idJ1 = Integer.parseInt(scanner.nextLine());
-                        System.out.print("Digite o ID do Jogador 2: ");
-                        int idJ2 = Integer.parseInt(scanner.nextLine());
+                        System.out.print("Digite o nickname do Jogador 1: ");
+                        String nickJ1 = scanner.nextLine();
+                        Jogador j1Batalha = jogadorRepository.findByNicknameIgnoreCase(nickJ1)
+                            .orElseThrow(() -> new IllegalArgumentException("Jogador não encontrado: " + nickJ1));
+                        System.out.print("Digite o nickname do Jogador 2: ");
+                        String nickJ2 = scanner.nextLine();
+                        Jogador j2Batalha = jogadorRepository.findByNicknameIgnoreCase(nickJ2)
+                            .orElseThrow(() -> new IllegalArgumentException("Jogador não encontrado: " + nickJ2));
                         
-                        String resultado = batalhaService.realizarBatalhaAutomatica(idJ1, idJ2);
+                        String resultado = batalhaService.realizarBatalhaAutomatica(j1Batalha.getId(), j2Batalha.getId());
                         System.out.println("⚔️ BATALHA CONCLUÍDA ⚔️");
                         System.out.println(resultado);
                         break;
@@ -422,7 +458,7 @@ public class TesteComponent implements CommandLineRunner {
                             } else if ("Visitante".equals(res)) {
                                 res = "Vitória de " + h.getVisitante().getNickname() + " em Defesa";
                             } else if ("Empate".equals(res)) {
-                                res = "Empate em Ataque";
+                                res = "Empate";
                             }
                             System.out.printf("ID: %d | Data: %s | J1: %s vs J2: %s | %s%n",
                                     h.getId(), h.getDataHora(), 
@@ -431,13 +467,13 @@ public class TesteComponent implements CommandLineRunner {
                         });
                         break;
                     case 0:
-                        System.out.println("🔙 Voltando...");
+                        System.out.println("Voltando...");
                         break;
                     default:
-                        System.out.println("❌ Opção inválida!");
+                        System.out.println("Opção inválida!");
                 }
             } catch (Exception e) {
-                System.out.println("❌ Erro: " + e.getMessage());
+                System.out.println("Erro: " + e.getMessage());
             }
         }
     }
@@ -467,7 +503,7 @@ public class TesteComponent implements CommandLineRunner {
                         if (jogadoresPoder.isEmpty()) {
                             System.out.println("Nenhum dado encontrado.");
                         } else {
-                            System.out.println("🏆 " + jogadoresPoder.get(0).getNickname());
+                            System.out.println("Vencedor " + jogadoresPoder.get(0).getNickname());
                         }
                         break;
                     case 2:
@@ -486,7 +522,7 @@ public class TesteComponent implements CommandLineRunner {
                         System.out.println("\n--- GRUPO COM MAIOR TAXA DE VITÓRIAS ---");
                         var grupo = relatorioService.obterGrupoComMaiorTaxaDeVitorias();
                         if (!grupo.isEmpty()) {
-                            System.out.printf("🏆 %s | Vitórias Totais: %d%n", grupo.get(0)[0], ((Number) grupo.get(0)[1]).intValue());
+                            System.out.printf("Vencedor %s | Vitórias Totais: %d%n", grupo.get(0)[0], ((Number) grupo.get(0)[1]).intValue());
                         } else {
                             System.out.println("Nenhum dado encontrado.");
                         }
@@ -501,13 +537,13 @@ public class TesteComponent implements CommandLineRunner {
                         }
                         break;
                     case 0:
-                        System.out.println("🔙 Voltando...");
+                        System.out.println("Voltando...");
                         break;
                     default:
-                        System.out.println("❌ Opção inválida!");
+                        System.out.println("Opção inválida!");
                 }
             } catch (Exception e) {
-                System.out.println("❌ Erro: " + e.getMessage());
+                System.out.println("Erro: " + e.getMessage());
             }
         }
     }

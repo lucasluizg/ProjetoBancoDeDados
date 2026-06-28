@@ -64,27 +64,51 @@ public class BatalhaService {
 
         String resultadoFinal;
 
+        String infoCarta1 = formatarCarta(cartaJ1, j1);
+        String infoCarta2 = formatarCarta(cartaJ2, j2);
+
         if (poderJ1 > poderJ2) {
             processarFimDaPartida(j1, j2, cartaJ1, cartaJ2);
             historico.setPoder(poderJ1);
             historico.setResultado("Vitória de " + j1.getNickname() + " em " + tipoBatalha);
             historico.setResultadoEmpate(0);
-            resultadoFinal = "Vencedor: " + j1.getNickname() + " | Tipo: " + tipoBatalha + " | Poder: " + poderJ1 + " vs " + poderJ2;
+            resultadoFinal = "Vencedor: " + j1.getNickname() + " | Tipo: " + tipoBatalha
+                    + "\n" + infoCarta1
+                    + "\n" + infoCarta2
+                    + "\nPoder: " + poderJ1 + " vs " + poderJ2;
         } else if (poderJ2 > poderJ1) {
             processarFimDaPartida(j2, j1, cartaJ2, cartaJ1);
             historico.setPoder(poderJ2);
             historico.setResultado("Vitória de " + j2.getNickname() + " em " + tipoBatalha);
             historico.setResultadoEmpate(0);
-            resultadoFinal = "Vencedor: " + j2.getNickname() + " | Tipo: " + tipoBatalha + " | Poder: " + poderJ2 + " vs " + poderJ1;
+            resultadoFinal = "Vencedor: " + j2.getNickname() + " | Tipo: " + tipoBatalha
+                    + "\n" + infoCarta1
+                    + "\n" + infoCarta2
+                    + "\nPoder: " + poderJ2 + " vs " + poderJ1;
         } else {
             historico.setPoder(poderJ1);
             historico.setResultado("Empate em " + tipoBatalha);
             historico.setResultadoEmpate(1);
-            resultadoFinal = "Empate técnico! Tipo: " + tipoBatalha + " | Poder igual: " + poderJ1;
+            resultadoFinal = "Empate técnico! Tipo: " + tipoBatalha
+                    + "\n" + infoCarta1
+                    + "\n" + infoCarta2
+                    + "\nPoder igual: " + poderJ1;
         }
 
         historicoBatalhaRepository.save(historico);
         return resultadoFinal;
+    }
+
+    private String formatarCarta(Carta carta, Jogador jogador) {
+        return String.format("%s -> Carta ID: %d | %s (%s) | Nível: %d | ATK: %d | DEF: %d | HP: %d",
+                jogador.getNickname(),
+                carta.getId(),
+                carta.getIdEspecie().getNome(),
+                carta.getIdEspecie().getIdGrupo().getNome(),
+                carta.getNivel(),
+                carta.getIdEspecie().getAtaqueBase(),
+                carta.getIdEspecie().getDefesaBase(),
+                carta.getIdEspecie().getHpBase());
     }
 
     private void processarFimDaPartida(Jogador vencedor, Jogador derrotado, Carta cartaVencedora, Carta cartaDerrotada) {
